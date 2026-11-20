@@ -1,0 +1,860 @@
+{
+  "checkpoint": "outputs/act-push-t-random-120/best.pt",
+  "training_step": 18000,
+  "arguments": {
+    "checkpoint": "outputs/act-push-t-random-120/best.pt",
+    "output": "outputs/act-push-t-random-120/eval",
+    "episodes": 30,
+    "horizon": 400,
+    "execute": 1,
+    "seed": 40000,
+    "hold_steps": 20,
+    "video_size": null
+  },
+  "success_definition": "PandaPushTRandom environment success for 20 consecutive control steps (1.0s)",
+  "reset_protocol": "seeded robosuite Generator, full scene reset per episode",
+  "success_rate": 0.06666666666666667,
+  "episodes": [
+    {
+      "episode": 0,
+      "seed": 40000,
+      "success": false,
+      "initial_state_sha256": "ba1fbb3864b87f6695c2dd867af98547a0d9084f2938694e6fd019c7165f7f64",
+      "initial_model_sha256": "085ec98d116329bbd6dc7154c2d4870da22a5bbf6ea98fc807d6f7afab82fdf1",
+      "ever_success": false,
+      "first_success_step": null,
+      "steps": 400,
+      "initial_metrics": {
+        "iou": 0.019821843390359733,
+        "coverage": 0.038873149303142514,
+        "position_error": 0.11178679066186635,
+        "yaw_error_degrees": 8.237957830558043,
+        "upright": true,
+        "on_table": true
+      },
+      "final_metrics": {
+        "iou": 0.0,
+        "coverage": 0.0,
+        "position_error": 0.13574249292550497,
+        "yaw_error_degrees": 44.88005864755211,
+        "upright": true,
+        "on_table": true
+      },
+      "max_iou": 0.019817436441402193,
+      "max_coverage": 0.038864674532418
+    },
+    {
+      "episode": 1,
+      "seed": 40001,
+      "success": false,
+      "initial_state_sha256": "620328edcbdd8ee806c4ed5441c5c152a92417a66c183fb446c3d20f5b03e49c",
+      "initial_model_sha256": "412b5eed650ef22554fd51cf98038ebb65053a875b0d86c9b19f72acc1157fd6",
+      "ever_success": false,
+      "first_success_step": null,
+      "steps": 400,
+      "initial_metrics": {
+        "iou": 0.0,
+        "coverage": 0.0,
+        "position_error": 0.14423499418542854,
+        "yaw_error_degrees": 12.417565905977698,
+        "upright": true,
+        "on_table": true
+      },
+      "final_metrics": {
+        "iou": 0.6886384194493951,
+        "coverage": 0.8156138077565229,
+        "position_error": 0.006376946797209479,
+        "yaw_error_degrees": 9.379192456849035,
+        "upright": true,
+        "on_table": true
+      },
+      "max_iou": 0.7217025482848856,
+      "max_coverage": 0.8383591265184874
+    },
+    {
+      "episode": 2,
+      "seed": 40002,
+      "success": false,
+      "initial_state_sha256": "f936543b61602d83e3d23efdd38aa77abbdec2ea12a88251daad906c2ff54edd",
+      "initial_model_sha256": "70a79361a1a080092434ae1d7452dab30b308409a0060faddcee182c513a1f9e",
+      "ever_success": false,
+      "first_success_step": null,
+      "steps": 400,
+      "initial_metrics": {
+        "iou": 0.011885806376813617,
+        "coverage": 0.023492386792877868,
+        "position_error": 0.11527943929304364,
+        "yaw_error_degrees": 8.984357548307873,
+        "upright": true,
+        "on_table": true
+      },
+      "final_metrics": {
+        "iou": 0.4367650994946144,
+        "coverage": 0.6079839924673262,
+        "position_error": 0.018876033395494606,
+        "yaw_error_degrees": 17.35483249363969,
+        "upright": true,
+        "on_table": true
+      },
+      "max_iou": 0.777737595924414,
+      "max_coverage": 0.8749745079869881
+    },
+    {
+      "episode": 3,
+      "seed": 40003,
+      "success": false,
+      "initial_state_sha256": "514c1485cc43828c7ba79655680b4646a3ec60196b20a5cec6e948c9068b3538",
+      "initial_model_sha256": "f349892c55a105342e0c5318a613d9a99e6a2c455a65ced1789c0a2067798c29",
+      "ever_success": false,
+      "first_success_step": null,
+      "steps": 400,
+      "initial_metrics": {
+        "iou": 0.007674635892737048,
+        "coverage": 0.015232368900379831,
+        "position_error": 0.11620966061948204,
+        "yaw_error_degrees": 9.025868286541254,
+        "upright": true,
+        "on_table": true
+      },
+      "final_metrics": {
+        "iou": 0.0025800934119773918,
+        "coverage": 0.0051469072188110605,
+        "position_error": 0.1186331054278392,
+        "yaw_error_degrees": 9.108603197867946,
+        "upright": true,
+        "on_table": true
+      },
+      "max_iou": 0.0076703847269067645,
+      "max_coverage": 0.015223995500976637
+    },
+    {
+      "episode": 4,
+      "seed": 40004,
+      "success": false,
+      "initial_state_sha256": "3795b7fb89f3a4271b4be547edd9f09013f91355142dec26694430c6e955237b",
+      "initial_model_sha256": "040c5d7085193aface7eebbcfd6b015e6fa14ed79ad1be509cc092d5bd8a217a",
+      "ever_success": false,
+      "first_success_step": null,
+      "steps": 400,
+      "initial_metrics": {
+        "iou": 0.011250712921046678,
+        "coverage": 0.022251085269543988,
+        "position_error": 0.11542918363857409,
+        "yaw_error_degrees": 1.5687708812976708,
+        "upright": true,
+        "on_table": true
+      },
+      "final_metrics": {
+        "iou": 0.83011379795206,
+        "coverage": 0.907171764065174,
+        "position_error": 0.00467651238840093,
+        "yaw_error_degrees": 1.6547282624829003,
+        "upright": true,
+        "on_table": true
+      },
+      "max_iou": 0.8301137979520602,
+      "max_coverage": 0.9071717640651742
+    },
+    {
+      "episode": 5,
+      "seed": 40005,
+      "success": false,
+      "initial_state_sha256": "66bf5fd32945ceec67de2cb924393f3538e0de41833e38635c7ceed86dd4496f",
+      "initial_model_sha256": "b47fd55c316da5312379275344ca110056400381abfbaf60e4f4a0def60a62bd",
+      "ever_success": false,
+      "first_success_step": null,
+      "steps": 400,
+      "initial_metrics": {
+        "iou": 3.377276414818519e-05,
+        "coverage": 6.754324717421378e-05,
+        "position_error": 0.12260320442396291,
+        "yaw_error_degrees": 10.982375137514016,
+        "upright": true,
+        "on_table": true
+      },
+      "final_metrics": {
+        "iou": 0.035997611609643695,
+        "coverage": 0.06949361654287371,
+        "position_error": 0.10547658125203488,
+        "yaw_error_degrees": 9.00035192323117,
+        "upright": true,
+        "on_table": true
+      },
+      "max_iou": 0.035997611609643695,
+      "max_coverage": 0.06949361654287371
+    },
+    {
+      "episode": 6,
+      "seed": 40006,
+      "success": false,
+      "initial_state_sha256": "cd70ecce9672cf602515c96f2afcef5cca543f15811a41387f60b2b4e6501682",
+      "initial_model_sha256": "12a5fbfcf50ce94465496abb535a3729ebc0e56706c0ed9ab54c60511b70b888",
+      "ever_success": false,
+      "first_success_step": null,
+      "steps": 400,
+      "initial_metrics": {
+        "iou": 0.0,
+        "coverage": 0.0,
+        "position_error": 0.1241942511567321,
+        "yaw_error_degrees": 4.841282589850147,
+        "upright": true,
+        "on_table": true
+      },
+      "final_metrics": {
+        "iou": 0.0,
+        "coverage": 0.0,
+        "position_error": 0.12408049999276645,
+        "yaw_error_degrees": 4.753638579849837,
+        "upright": true,
+        "on_table": true
+      },
+      "max_iou": 0.0,
+      "max_coverage": 0.0
+    },
+    {
+      "episode": 7,
+      "seed": 40007,
+      "success": false,
+      "initial_state_sha256": "0fedb21bc324e3e40b1b1895cc4276b33146502f2f1b7b178780dc6007572157",
+      "initial_model_sha256": "294e54d97f6e769b968d129ecd56d93feb03d8558621b55b09c67fec494d700e",
+      "ever_success": false,
+      "first_success_step": null,
+      "steps": 400,
+      "initial_metrics": {
+        "iou": 0.0,
+        "coverage": 0.0,
+        "position_error": 0.13348281334582449,
+        "yaw_error_degrees": 3.4530334168751735,
+        "upright": true,
+        "on_table": true
+      },
+      "final_metrics": {
+        "iou": 0.06407163559967569,
+        "coverage": 0.12042729487008681,
+        "position_error": 0.0956648084952842,
+        "yaw_error_degrees": 21.16564198174591,
+        "upright": true,
+        "on_table": true
+      },
+      "max_iou": 0.08195740239636909,
+      "max_coverage": 0.1514983877035645
+    },
+    {
+      "episode": 8,
+      "seed": 40008,
+      "success": false,
+      "initial_state_sha256": "e428e58c1ab004fff4adf30e9da4edb432b71e351d1893903ce455e65fdee298",
+      "initial_model_sha256": "70820cf6ed08661abeb2412c4e89cd196b2e6d4c1801fc2da32db8e3220bad66",
+      "ever_success": false,
+      "first_success_step": null,
+      "steps": 400,
+      "initial_metrics": {
+        "iou": 0.024494459095601235,
+        "coverage": 0.04781765070203377,
+        "position_error": 0.10891329115055633,
+        "yaw_error_degrees": 13.022394965281544,
+        "upright": true,
+        "on_table": true
+      },
+      "final_metrics": {
+        "iou": 0.8149217158262958,
+        "coverage": 0.8980240771131235,
+        "position_error": 0.004972092551938379,
+        "yaw_error_degrees": 1.888178924421787,
+        "upright": true,
+        "on_table": true
+      },
+      "max_iou": 0.8150464478968645,
+      "max_coverage": 0.8980998047173714
+    },
+    {
+      "episode": 9,
+      "seed": 40009,
+      "success": true,
+      "initial_state_sha256": "db806c8841530386ad1f52085076aa421be41251788d03e64b777adedaebd6ac",
+      "initial_model_sha256": "9774761c572d36bea0b33f928852b349433925c2c4e3d17e61b766c63b64a2f0",
+      "ever_success": true,
+      "first_success_step": 185,
+      "steps": 204,
+      "initial_metrics": {
+        "iou": 0.03565009866473702,
+        "coverage": 0.0688458364667771,
+        "position_error": 0.10586672046829033,
+        "yaw_error_degrees": 3.2744566437512126,
+        "upright": true,
+        "on_table": true
+      },
+      "final_metrics": {
+        "iou": 0.8567243680125237,
+        "coverage": 0.9228341865666406,
+        "position_error": 0.0033489345972632536,
+        "yaw_error_degrees": 0.8401944858728202,
+        "upright": true,
+        "on_table": true
+      },
+      "max_iou": 0.8567885819025909,
+      "max_coverage": 0.9228714379478397
+    },
+    {
+      "episode": 10,
+      "seed": 40010,
+      "success": false,
+      "initial_state_sha256": "20229cbf26fac586ed13450af8bac2447f428da12a24b7aff7c032dbf73fed99",
+      "initial_model_sha256": "afe9de3199e2770525d04f1933433771d35f9d37e7e714ddf9682d4f55543dea",
+      "ever_success": false,
+      "first_success_step": null,
+      "steps": 400,
+      "initial_metrics": {
+        "iou": 0.0,
+        "coverage": 0.0,
+        "position_error": 0.12298070475174415,
+        "yaw_error_degrees": 9.499783052956696,
+        "upright": true,
+        "on_table": true
+      },
+      "final_metrics": {
+        "iou": 0.0,
+        "coverage": 0.0,
+        "position_error": 0.12298492463567148,
+        "yaw_error_degrees": 9.499783052956696,
+        "upright": true,
+        "on_table": true
+      },
+      "max_iou": 0.0,
+      "max_coverage": 0.0
+    },
+    {
+      "episode": 11,
+      "seed": 40011,
+      "success": false,
+      "initial_state_sha256": "f36032d628dd1991c85e279c5e0fc5a1cbdd385137b2a2f55a284ac2ccbccd12",
+      "initial_model_sha256": "e4c927243722d49d21927b50ede723572f05c2767c4f63110655361829ffe766",
+      "ever_success": false,
+      "first_success_step": null,
+      "steps": 400,
+      "initial_metrics": {
+        "iou": 0.0,
+        "coverage": 0.0,
+        "position_error": 0.14717568088610497,
+        "yaw_error_degrees": 0.7316080600356946,
+        "upright": true,
+        "on_table": true
+      },
+      "final_metrics": {
+        "iou": 0.6620528261921048,
+        "coverage": 0.7966687971037855,
+        "position_error": 0.010017115191244524,
+        "yaw_error_degrees": 1.2346650791006346,
+        "upright": true,
+        "on_table": true
+      },
+      "max_iou": 0.6621413278407274,
+      "max_coverage": 0.7967327963734944
+    },
+    {
+      "episode": 12,
+      "seed": 40012,
+      "success": false,
+      "initial_state_sha256": "59709d20f47ac15742d5e73c3ca0beb7408778433a0f9c4bf557a8afe273e13f",
+      "initial_model_sha256": "f017f2d8efe3a6794d2b40767395f19c3908d5e89fdae9e43982b6ab92f1e621",
+      "ever_success": false,
+      "first_success_step": null,
+      "steps": 400,
+      "initial_metrics": {
+        "iou": 0.0,
+        "coverage": 0.0,
+        "position_error": 0.1315165470302683,
+        "yaw_error_degrees": 0.7078798276475439,
+        "upright": true,
+        "on_table": true
+      },
+      "final_metrics": {
+        "iou": 0.0,
+        "coverage": 0.0,
+        "position_error": 0.13152077803062076,
+        "yaw_error_degrees": 0.7078798276475439,
+        "upright": true,
+        "on_table": true
+      },
+      "max_iou": 0.0,
+      "max_coverage": 0.0
+    },
+    {
+      "episode": 13,
+      "seed": 40013,
+      "success": false,
+      "initial_state_sha256": "88f80b0dae231616e100157c874c9d188a93a337c6f02f092b13ae21f27be0ed",
+      "initial_model_sha256": "1278f7e5902158156044a03bdd7acc0b7079796859f0b1ccc83c6293bdf046bb",
+      "ever_success": false,
+      "first_success_step": null,
+      "steps": 400,
+      "initial_metrics": {
+        "iou": 0.0035281404238853686,
+        "coverage": 0.007031472824260014,
+        "position_error": 0.11822922349667392,
+        "yaw_error_degrees": 12.112410570033129,
+        "upright": true,
+        "on_table": true
+      },
+      "final_metrics": {
+        "iou": 0.6654193229497989,
+        "coverage": 0.7991012238216711,
+        "position_error": 0.00868469196735926,
+        "yaw_error_degrees": 8.716701245375138,
+        "upright": true,
+        "on_table": true
+      },
+      "max_iou": 0.6932894512707911,
+      "max_coverage": 0.8188670186431448
+    },
+    {
+      "episode": 14,
+      "seed": 40014,
+      "success": false,
+      "initial_state_sha256": "ae7195807fd18b07565b6f1eed8dafe18d62d48edb44b589e9be6276d0c0ce4d",
+      "initial_model_sha256": "00e0f63b8b722d596f91bfa62bb10a2185c4d0658172e52ec7a8be5b3273e1cd",
+      "ever_success": false,
+      "first_success_step": null,
+      "steps": 400,
+      "initial_metrics": {
+        "iou": 0.0,
+        "coverage": 0.0,
+        "position_error": 0.1312322244868091,
+        "yaw_error_degrees": 4.546608582198086,
+        "upright": true,
+        "on_table": true
+      },
+      "final_metrics": {
+        "iou": 0.016771371705577427,
+        "coverage": 0.03298946417086005,
+        "position_error": 0.10963974331412407,
+        "yaw_error_degrees": 21.786291324317734,
+        "upright": true,
+        "on_table": true
+      },
+      "max_iou": 0.016771371705577427,
+      "max_coverage": 0.03298946417086005
+    },
+    {
+      "episode": 15,
+      "seed": 40015,
+      "success": false,
+      "initial_state_sha256": "7f26a5e0e312e9905dde9351c8785bde06f4ba64d0df48cda2e21e824d055bb6",
+      "initial_model_sha256": "3ed6c7c5c46d0cfe1cb23f85129a296015ad4fbdca525dc0d520f2471e55b728",
+      "ever_success": false,
+      "first_success_step": null,
+      "steps": 400,
+      "initial_metrics": {
+        "iou": 0.0,
+        "coverage": 0.0,
+        "position_error": 0.1368865872259231,
+        "yaw_error_degrees": 5.4041813716452065,
+        "upright": true,
+        "on_table": true
+      },
+      "final_metrics": {
+        "iou": 0.0,
+        "coverage": 0.0,
+        "position_error": 0.1372576285878049,
+        "yaw_error_degrees": 10.456800703767625,
+        "upright": true,
+        "on_table": true
+      },
+      "max_iou": 0.42665216293955793,
+      "max_coverage": 0.5981165884824948
+    },
+    {
+      "episode": 16,
+      "seed": 40016,
+      "success": false,
+      "initial_state_sha256": "f700e74d0b0e4c25bab0c6ebc09f7a275fd41764d3bc6928f82d4817465295c1",
+      "initial_model_sha256": "ca0b188700acf26fd274e6de52a458bfabecf1d695d948abff94b52cc876824f",
+      "ever_success": false,
+      "first_success_step": null,
+      "steps": 400,
+      "initial_metrics": {
+        "iou": 0.0,
+        "coverage": 0.0,
+        "position_error": 0.1273088026196888,
+        "yaw_error_degrees": 13.793496087069492,
+        "upright": true,
+        "on_table": true
+      },
+      "final_metrics": {
+        "iou": 0.5478272598554489,
+        "coverage": 0.707866133451497,
+        "position_error": 0.013572083588172329,
+        "yaw_error_degrees": 11.872452733269325,
+        "upright": true,
+        "on_table": true
+      },
+      "max_iou": 0.5480333550225607,
+      "max_coverage": 0.7080379667335466
+    },
+    {
+      "episode": 17,
+      "seed": 40017,
+      "success": false,
+      "initial_state_sha256": "0f94a1dd067e5fadb97fd64dffa70660075688a028721ce32df46bd4a12bcd6f",
+      "initial_model_sha256": "1848a60d6f627344650e8caea10dad56e292dcc5776eb1a59d0a728417a62b20",
+      "ever_success": true,
+      "first_success_step": 247,
+      "steps": 400,
+      "initial_metrics": {
+        "iou": 0.0,
+        "coverage": 0.0,
+        "position_error": 0.1357217316168786,
+        "yaw_error_degrees": 10.327679049745594,
+        "upright": true,
+        "on_table": true
+      },
+      "final_metrics": {
+        "iou": 0.7992831141371676,
+        "coverage": 0.888446172614889,
+        "position_error": 0.0031312543804787665,
+        "yaw_error_degrees": 6.127079896399601,
+        "upright": true,
+        "on_table": true
+      },
+      "max_iou": 0.86103131975574,
+      "max_coverage": 0.9253268887858371
+    },
+    {
+      "episode": 18,
+      "seed": 40018,
+      "success": false,
+      "initial_state_sha256": "adfb24d38db3c265794ae5c40a1c2ce68e3df321961e85278ffe84a75b3be121",
+      "initial_model_sha256": "16ab63daa106728e6190b8b23468a3b4bb6e44ce037ba87f03e83b8912bea95e",
+      "ever_success": false,
+      "first_success_step": null,
+      "steps": 400,
+      "initial_metrics": {
+        "iou": 0.0,
+        "coverage": 0.0,
+        "position_error": 0.14255786715952576,
+        "yaw_error_degrees": 9.749627374454933,
+        "upright": true,
+        "on_table": true
+      },
+      "final_metrics": {
+        "iou": 0.1019380065934386,
+        "coverage": 0.18501586102704556,
+        "position_error": 0.08110103512400688,
+        "yaw_error_degrees": 7.164320090700694,
+        "upright": true,
+        "on_table": true
+      },
+      "max_iou": 0.6518484593762252,
+      "max_coverage": 0.7892351570821323
+    },
+    {
+      "episode": 19,
+      "seed": 40019,
+      "success": false,
+      "initial_state_sha256": "6f50db19f27043cc2cfe45d40da63acac6a638b8e1e115fcc9dbac5c1c2ebf7c",
+      "initial_model_sha256": "1fd9f0055865a088141b5cd0ef9f66671943a61f9e53988c06dc128530ed3e34",
+      "ever_success": false,
+      "first_success_step": null,
+      "steps": 400,
+      "initial_metrics": {
+        "iou": 0.0,
+        "coverage": 0.0,
+        "position_error": 0.12476171198843931,
+        "yaw_error_degrees": 3.294348738171479,
+        "upright": true,
+        "on_table": true
+      },
+      "final_metrics": {
+        "iou": 0.0,
+        "coverage": 0.0,
+        "position_error": 0.28808215303620327,
+        "yaw_error_degrees": 33.04469824309636,
+        "upright": true,
+        "on_table": true
+      },
+      "max_iou": 0.16347805885301056,
+      "max_coverage": 0.281016125591208
+    },
+    {
+      "episode": 20,
+      "seed": 40020,
+      "success": false,
+      "initial_state_sha256": "34702da16e918a3f67988298de68a20980f610f8cf18414145656d52c43b8786",
+      "initial_model_sha256": "fc640afb2494fdcc388c33be1ceaf66e748ebc37351ea737699002b9d3f5cbed",
+      "ever_success": false,
+      "first_success_step": null,
+      "steps": 400,
+      "initial_metrics": {
+        "iou": 0.005245681354476297,
+        "coverage": 0.010436615549361478,
+        "position_error": 0.11728008292289285,
+        "yaw_error_degrees": 8.286481144972313,
+        "upright": true,
+        "on_table": true
+      },
+      "final_metrics": {
+        "iou": 0.5607062610889033,
+        "coverage": 0.718528865804245,
+        "position_error": 0.01459854149527457,
+        "yaw_error_degrees": 5.9872444053940646,
+        "upright": true,
+        "on_table": true
+      },
+      "max_iou": 0.5810911740700913,
+      "max_coverage": 0.735050641563605
+    },
+    {
+      "episode": 21,
+      "seed": 40021,
+      "success": false,
+      "initial_state_sha256": "adbcd395a20278e4bb6c89d092d9ed9d2b0902df92de1a074f9ed1413ce672d8",
+      "initial_model_sha256": "18eae68bd656855139f92e454814019c1e44c6f319d902c72757d67c64f16f96",
+      "ever_success": false,
+      "first_success_step": null,
+      "steps": 400,
+      "initial_metrics": {
+        "iou": 0.0,
+        "coverage": 0.0,
+        "position_error": 0.1472337111027611,
+        "yaw_error_degrees": 2.852576300671926,
+        "upright": true,
+        "on_table": true
+      },
+      "final_metrics": {
+        "iou": 0.0,
+        "coverage": 0.0,
+        "position_error": 0.10372897208731181,
+        "yaw_error_degrees": 24.817366503770437,
+        "upright": true,
+        "on_table": true
+      },
+      "max_iou": 0.001868214790084117,
+      "max_coverage": 0.0035001083468251533
+    },
+    {
+      "episode": 22,
+      "seed": 40022,
+      "success": true,
+      "initial_state_sha256": "a5393357091f198b47cc0367c5a3bd07c755a2fabb023f83eef94ace7f8a83c8",
+      "initial_model_sha256": "45dc433df754086aa034ea14e3b5cc4fc786e3000b1a542783032e0a874bad4a",
+      "ever_success": true,
+      "first_success_step": 129,
+      "steps": 148,
+      "initial_metrics": {
+        "iou": 0.003916938094119958,
+        "coverage": 0.0078033111017252995,
+        "position_error": 0.11782420688574011,
+        "yaw_error_degrees": 13.825465088798007,
+        "upright": true,
+        "on_table": true
+      },
+      "final_metrics": {
+        "iou": 0.917819340207993,
+        "coverage": 0.9571488979093676,
+        "position_error": 0.0018344998908598597,
+        "yaw_error_degrees": 0.8932295528986212,
+        "upright": true,
+        "on_table": true
+      },
+      "max_iou": 0.9450075734885061,
+      "max_coverage": 0.9717263027235187
+    },
+    {
+      "episode": 23,
+      "seed": 40023,
+      "success": false,
+      "initial_state_sha256": "6e1723d6728a117d6518ceb6e5d53121c6696e01487d89be36297cf539cc06b1",
+      "initial_model_sha256": "2baa5a09df4c38d7abe3f9d61cde57579c7c53db618fa3458504ad296f5c1dc3",
+      "ever_success": false,
+      "first_success_step": null,
+      "steps": 400,
+      "initial_metrics": {
+        "iou": 0.011656840425959977,
+        "coverage": 0.023045048400111325,
+        "position_error": 0.11408453268714196,
+        "yaw_error_degrees": 12.211135562868655,
+        "upright": true,
+        "on_table": true
+      },
+      "final_metrics": {
+        "iou": 0.6261314124579522,
+        "coverage": 0.7700870853042194,
+        "position_error": 0.010543649336495146,
+        "yaw_error_degrees": 7.485235341993068,
+        "upright": true,
+        "on_table": true
+      },
+      "max_iou": 0.665009371446931,
+      "max_coverage": 0.7988055596310398
+    },
+    {
+      "episode": 24,
+      "seed": 40024,
+      "success": false,
+      "initial_state_sha256": "9011048c30a284621b5ca56c46c984f2136a4b55349813b79cc149522f25ca08",
+      "initial_model_sha256": "ef95718f03c2d0a9381da10248da76fafd2a361e08a74c34f40e4e8164cba3b8",
+      "ever_success": false,
+      "first_success_step": null,
+      "steps": 400,
+      "initial_metrics": {
+        "iou": 0.013443674648847138,
+        "coverage": 0.02653067947462458,
+        "position_error": 0.11462046331289648,
+        "yaw_error_degrees": 4.653044212245174,
+        "upright": true,
+        "on_table": true
+      },
+      "final_metrics": {
+        "iou": 0.03980192222999678,
+        "coverage": 0.07655673765838367,
+        "position_error": 0.10408388816124944,
+        "yaw_error_degrees": 7.183120733866464,
+        "upright": true,
+        "on_table": true
+      },
+      "max_iou": 0.44567037893270367,
+      "max_coverage": 0.6165587725541437
+    },
+    {
+      "episode": 25,
+      "seed": 40025,
+      "success": false,
+      "initial_state_sha256": "85dd3cf2674b240ff93c7281cd3fe0dc03fd51c099b32c54ca82318179fbe5ca",
+      "initial_model_sha256": "aad4186ee927565d2321f9d715cc36f187c715fd1d704a22a1dea96b33c2e268",
+      "ever_success": false,
+      "first_success_step": null,
+      "steps": 400,
+      "initial_metrics": {
+        "iou": 0.01061565795938671,
+        "coverage": 0.021008299002256935,
+        "position_error": 0.11558677744940306,
+        "yaw_error_degrees": 5.6553025655912865,
+        "upright": true,
+        "on_table": true
+      },
+      "final_metrics": {
+        "iou": 0.8085714612137066,
+        "coverage": 0.8941548203090509,
+        "position_error": 0.005029916193703507,
+        "yaw_error_degrees": 1.470011640268395,
+        "upright": true,
+        "on_table": true
+      },
+      "max_iou": 0.8085796270933797,
+      "max_coverage": 0.8941598184360012
+    },
+    {
+      "episode": 26,
+      "seed": 40026,
+      "success": false,
+      "initial_state_sha256": "bb8496298dfb79d639a07edf37fc6d798b3418e949f536a11feb3b3d6d4aaf8c",
+      "initial_model_sha256": "9cc6dab345ed6af068eb7ec8008edcd788a5476db4d66eae8c68bcbe52ad4f16",
+      "ever_success": false,
+      "first_success_step": null,
+      "steps": 400,
+      "initial_metrics": {
+        "iou": 0.0,
+        "coverage": 0.0,
+        "position_error": 0.14687915007675234,
+        "yaw_error_degrees": 4.009339634014607,
+        "upright": true,
+        "on_table": true
+      },
+      "final_metrics": {
+        "iou": 0.0,
+        "coverage": 0.0,
+        "position_error": 0.14688333690274646,
+        "yaw_error_degrees": 4.009339634014607,
+        "upright": true,
+        "on_table": true
+      },
+      "max_iou": 0.0,
+      "max_coverage": 0.0
+    },
+    {
+      "episode": 27,
+      "seed": 40027,
+      "success": false,
+      "initial_state_sha256": "6bd2a7cdd028d36504e362d41bf328d54b0cb55bd813dfccc48ca02127a92003",
+      "initial_model_sha256": "7e9e0eb1e7e5f84e377559dfc702699061ef9a95cfb2d980404a2c329d5046ac",
+      "ever_success": false,
+      "first_success_step": null,
+      "steps": 400,
+      "initial_metrics": {
+        "iou": 0.0,
+        "coverage": 0.0,
+        "position_error": 0.1405582475089734,
+        "yaw_error_degrees": 5.838207654893963,
+        "upright": true,
+        "on_table": true
+      },
+      "final_metrics": {
+        "iou": 0.10230509112441175,
+        "coverage": 0.18562027720962365,
+        "position_error": 0.08051698710685412,
+        "yaw_error_degrees": 6.9356979168595245,
+        "upright": true,
+        "on_table": true
+      },
+      "max_iou": 0.5930185575549833,
+      "max_coverage": 0.7445216209174732
+    },
+    {
+      "episode": 28,
+      "seed": 40028,
+      "success": false,
+      "initial_state_sha256": "ffcfe16c0eb1b603b53a845e6168b3e379e4689e44a5b22f6c1174461743a44f",
+      "initial_model_sha256": "3b4fe5717903e26eabd7344cb81709a21e93c15273098aca88852d1470aa6222",
+      "ever_success": false,
+      "first_success_step": null,
+      "steps": 400,
+      "initial_metrics": {
+        "iou": 0.0,
+        "coverage": 0.0,
+        "position_error": 0.12427944408106656,
+        "yaw_error_degrees": 5.221002842957991,
+        "upright": true,
+        "on_table": true
+      },
+      "final_metrics": {
+        "iou": 0.08517129020624578,
+        "coverage": 0.15697298530650985,
+        "position_error": 0.09402241100833898,
+        "yaw_error_degrees": 7.219392784704685,
+        "upright": true,
+        "on_table": true
+      },
+      "max_iou": 0.3724236649348899,
+      "max_coverage": 0.5427237882978349
+    },
+    {
+      "episode": 29,
+      "seed": 40029,
+      "success": false,
+      "initial_state_sha256": "a27d8fbcf6b9b7d018bf73dd579e8b91cf38ddabed7f8e7a074a0e1fbe91faac",
+      "initial_model_sha256": "77494b86ea70a98b594387b5727a220b48ca512dc74bd278a8fa33217f1f3121",
+      "ever_success": false,
+      "first_success_step": null,
+      "steps": 400,
+      "initial_metrics": {
+        "iou": 0.034117429156766195,
+        "coverage": 0.06598366528757961,
+        "position_error": 0.10589736909714385,
+        "yaw_error_degrees": 12.133012061619109,
+        "upright": true,
+        "on_table": true
+      },
+      "final_metrics": {
+        "iou": 0.7039415657312231,
+        "coverage": 0.82625081251262,
+        "position_error": 0.008901504259146754,
+        "yaw_error_degrees": 3.564903664183713,
+        "upright": true,
+        "on_table": true
+      },
+      "max_iou": 0.7039415657312231,
+      "max_coverage": 0.82625081251262
+    }
+  ],
+  "elapsed_seconds": 396.2171743288636
+}

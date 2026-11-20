@@ -1,0 +1,17 @@
+numpy==1.26.4
+mujoco==3.3.0
+opencv-python-headless==4.11.0.86
+einops==0.8.2
+h5py==3.16.0
+imageio==2.38.1
+imageio-ffmpeg==0.7.0
+matplotlib==3.11.2
+PyOpenGL==3.1.10
+pyquaternion==0.9.9
+PyYAML==6.0.3
+qpsolvers==4.13.0
+quadprog==0.1.13
+scipy==1.17.1
+shapely==2.2.0
+termcolor==3.3.0
+tqdm==4.70.1

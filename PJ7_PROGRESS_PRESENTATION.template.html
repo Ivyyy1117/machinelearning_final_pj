@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>PJ7 · ACT 具身操作实验进展</title>
+<style>
+:root{--ink:#eaf2ff;--muted:#91a4bd;--bg:#07111f;--panel:#0d1b2e;--line:#20334d;--cyan:#42d7d0;--blue:#619dff;--amber:#ffba66;--red:#ff6f7d;--green:#71e09b;--shadow:0 18px 55px #0008}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:Inter,"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(#ffffff07 1px,transparent 1px),linear-gradient(90deg,#ffffff07 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,#0009,transparent 82%)}
+.deck{position:relative;width:100%;height:100%}.slide{position:absolute;inset:0;padding:clamp(34px,5.2vw,84px) clamp(36px,7vw,112px) clamp(58px,6vw,92px);opacity:0;transform:translateX(26px) scale(.992);pointer-events:none;transition:.32s ease;display:flex;flex-direction:column;gap:22px;overflow:hidden}.slide.active{opacity:1;transform:none;pointer-events:auto}.slide.exit{transform:translateX(-26px) scale(.992)}
+.kicker{color:var(--cyan);font-weight:800;letter-spacing:.18em;text-transform:uppercase;font-size:clamp(12px,1.1vw,18px)}h1,h2,h3,p{margin:0}h1{font-size:clamp(46px,6.6vw,104px);line-height:.96;letter-spacing:-.055em;max-width:1100px}h2{font-size:clamp(31px,4vw,62px);letter-spacing:-.035em;line-height:1.05}h3{font-size:clamp(17px,1.55vw,25px)}p,li{font-size:clamp(14px,1.25vw,21px);line-height:1.55}.lead{font-size:clamp(18px,1.75vw,29px);color:#c8d5e8;max-width:980px}.muted{color:var(--muted)}.cyan{color:var(--cyan)}.amber{color:var(--amber)}.red{color:var(--red)}.green{color:var(--green)}
+.row{display:flex;gap:20px;min-height:0}.col{flex:1;min-width:0}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.card{background:#0c1a2bcc;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow);min-width:0}.card.flat{box-shadow:none}.card.accent{border-color:#42d7d077}.card.warn{border-color:#ffba6677}.card.danger{border-color:#ff6f7d66}.number{font-size:clamp(34px,3.8vw,62px);font-weight:900;letter-spacing:-.05em}.label{font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);font-weight:750}.pill{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;padding:7px 11px;color:#bed0e5;background:#0d2034;font-size:12px;font-weight:700}.dot{width:8px;height:8px;border-radius:50%;background:var(--cyan);margin-right:7px}.rule{height:1px;background:var(--line);width:100%}.footer-note{margin-top:auto;color:var(--muted);font-size:12px}.topline{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.hero-mark{position:absolute;right:6vw;bottom:9vh;width:min(36vw,520px);aspect-ratio:1;border:1px solid #42d7d03d;border-radius:50%;display:grid;place-items:center}.hero-mark:before,.hero-mark:after{content:"";position:absolute;border:1px solid #619dff35;border-radius:50%;inset:13%}.hero-mark:after{inset:27%;border-color:#ffba6644}.tee{position:relative;width:38%;height:38%;transform:rotate(-24deg)}.tee:before,.tee:after{content:"";position:absolute;background:var(--cyan);border-radius:9px;box-shadow:0 0 35px #42d7d066}.tee:before{width:100%;height:28%;top:0}.tee:after{width:28%;height:78%;left:36%;top:18%}
+.timeline{display:flex;align-items:stretch;gap:0}.stage{position:relative;flex:1;padding:18px 16px 16px 18px;border-top:3px solid var(--line);background:#0a1727}.stage+ .stage{border-left:1px solid var(--line)}.stage.done{border-top-color:var(--green)}.stage.now{border-top-color:var(--amber)}.stage small{color:var(--muted)}
+.flow{display:flex;align-items:center;gap:10px}.flow .node{flex:1;text-align:center;background:#0d1e31;border:1px solid var(--line);border-radius:16px;padding:16px 10px}.arrow{color:var(--cyan);font-size:24px;font-weight:900}.schema{display:grid;grid-template-columns:1.2fr .8fr 1.2fr;align-items:center;gap:16px}.stack{display:flex;flex-direction:column;gap:10px}.chip{background:#10243a;border:1px solid #29415e;padding:11px 14px;border-radius:12px;font-size:14px}.brain{border:2px solid var(--cyan);padding:24px 12px;border-radius:24px;text-align:center;background:#0d252f}.brain strong{font-size:25px}.arch{display:grid;grid-template-columns:1.05fr .75fr 1fr;gap:16px;align-items:stretch}.arch .tower{display:flex;flex-direction:column;gap:8px;justify-content:center}.block{border:1px solid var(--line);background:#102239;border-radius:12px;padding:12px;text-align:center}.block.hot{border-color:#42d7d088;background:#0c2a34}.block.latent{border-color:#ffba6688;background:#2a2218}
+pre{margin:0;background:#06101c;border:1px solid var(--line);border-radius:14px;padding:16px;overflow:hidden;color:#d7e5f7;font:clamp(10px,.86vw,14px)/1.55 "SFMono-Regular",Consolas,monospace;white-space:pre-wrap}.kw{color:#ff8fa3}.fn{color:#6ce1da}.num{color:#ffc375}.cm{color:#6f849f}.str{color:#9fe38f}
+.video-card{background:#091727;border:1px solid var(--line);border-radius:16px;padding:10px;min-width:0}.video-card video{display:block;width:100%;aspect-ratio:2/1;object-fit:contain;background:#02070c;border-radius:11px}.video-card .caption{padding:10px 4px 2px;display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--muted)}
+.barrow{display:grid;grid-template-columns:150px 1fr 64px;gap:12px;align-items:center;margin:14px 0}.bar{height:16px;background:#14263c;border-radius:99px;overflow:hidden}.bar>i{display:block;height:100%;border-radius:99px;background:var(--cyan)}.bar.amber>i{background:var(--amber)}.bar.red>i{background:var(--red)}
+.funnel{display:flex;flex-direction:column;align-items:center;gap:8px}.funnel div{height:48px;display:grid;place-items:center;border:1px solid var(--line);background:#10233a;border-radius:10px;font-weight:800}.funnel div:nth-child(1){width:100%}.funnel div:nth-child(2){width:78%}.funnel div:nth-child(3){width:62%;border-color:#71e09b77}.chart{width:100%;height:100%;min-height:250px}.chart text{fill:var(--muted);font-size:11px}.chart .axis{stroke:#36506e}.chart .grid{stroke:#263b55;stroke-dasharray:3 5}.chart .line1{stroke:var(--cyan)}.chart .line2{stroke:var(--blue)}.chart .line3{stroke:var(--amber)}.chart polyline{fill:none;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.compare{width:100%;border-collapse:collapse;font-size:clamp(12px,1vw,17px)}.compare th,.compare td{border-bottom:1px solid var(--line);padding:12px 14px;text-align:left}.compare th{color:var(--muted);font-size:12px;letter-spacing:.09em;text-transform:uppercase}.compare td:not(:first-child){font-weight:700}.check{color:var(--green)}.x{color:var(--red)}
+.nav{position:fixed;z-index:20;left:0;right:0;bottom:0;height:42px;background:#06101de8;border-top:1px solid #21344b;display:flex;align-items:center;padding:0 22px;gap:14px}.progress{height:3px;position:fixed;bottom:42px;left:0;background:var(--cyan);z-index:21;transition:width .3s}.nav button{border:0;background:transparent;color:var(--ink);cursor:pointer;font-size:18px}.counter{font-variant-numeric:tabular-nums;font-weight:800;font-size:12px}.nav-title{color:var(--muted);font-size:12px;flex:1}.hint{color:var(--muted);font-size:11px}.section-no{position:absolute;right:7vw;top:5.5vw;color:#223752;font-size:clamp(70px,13vw,210px);font-weight:900;letter-spacing:-.08em;z-index:-1}
+.callout{border-left:4px solid var(--amber);padding:13px 16px;background:#2a2118;border-radius:0 12px 12px 0}.quote{font-size:clamp(22px,2.5vw,38px);line-height:1.35;font-weight:700;max-width:1000px}.mini{font-size:12px}.legend{display:flex;gap:16px;flex-wrap:wrap}.legend span{font-size:12px;color:var(--muted)}.legend i{display:inline-block;width:18px;height:3px;margin:0 7px 3px 0}
+@media(max-width:900px){.grid4{grid-template-columns:repeat(2,1fr)}.grid3{grid-template-columns:1fr}.slide{overflow:auto}.hero-mark{opacity:.25}.hint{display:none}.arch,.schema{grid-template-columns:1fr}.row{flex-direction:column}}
+@media print{html,body{overflow:visible;background:#fff}.nav,.progress{display:none}.deck{height:auto}.slide{position:relative;opacity:1!important;transform:none!important;pointer-events:auto;page-break-after:always;width:13.333in;height:7.5in;background:var(--bg);overflow:hidden}}
+</style>
+</head>
+<body>
+<main class="deck">
+
+<section class="slide active" data-title="封面">
+  <div class="kicker">Machine Learning · PJ7 · Progress Review</div>
+  <h1>让 Panda<br><span class="cyan">看见、理解、推动</span></h1>
+  <p class="lead" style="max-width:1120px">从 Lift 到 Push‑T，再到多形状与全角度随机化：ACT 闭环机器人操作实验进展</p>
+  <div class="row" style="margin-top:14px;max-width:760px">
+    <span class="pill"><i class="dot"></i>MuJoCo + robosuite</span>
+    <span class="pill"><i class="dot" style="background:var(--amber)"></i>ACT · 视觉模仿学习</span>
+    <span class="pill"><i class="dot" style="background:var(--green)"></i>3 条完整实验线</span>
+  </div>
+  <div class="hero-mark"><div class="tee"></div></div>
+  <div class="footer-note">组内进展同步 · 2026.11.10</div>
+</section>
+
+<section class="slide" data-title="一句话进展">
+  <span class="section-no">01</span><div class="kicker">Executive summary</div><h2>我们已经完成什么？</h2>
+  <div class="grid4">
+    <div class="card accent"><div class="label">基础 Push‑T</div><div class="number cyan">46.7%</div><p class="muted">14 / 30 持续成功</p></div>
+    <div class="card"><div class="label">ShapeMix · T/L/I</div><div class="number">40.0%</div><p class="muted">12 / 30，三类均成功</p></div>
+    <div class="card warn"><div class="label">随机化挑战</div><div class="number amber">6.7%</div><p class="muted">2 / 30 持续成功</p></div>
+    <div class="card"><div class="label">有效专家示范</div><div class="number green">312</div><p class="muted">50 + 90 + 120 训练<br>10 + 18 + 24 验证</p></div>
+  </div>
+  <div class="callout"><p><strong>结论：</strong>主线已经闭环跑通；扩展线证明模型能处理形状变化；随机化线暴露了“分布扩张速度远快于数据增长”的核心瓶颈。</p></div>
+  <div class="timeline"><div class="stage done"><b>环境</b><br><small>Panda + 双相机</small></div><div class="stage done"><b>数据</b><br><small>本地物理仿真生成</small></div><div class="stage done"><b>训练</b><br><small>ACT 15k / 20k</small></div><div class="stage done"><b>评估</b><br><small>30 个未见初态</small></div><div class="stage now"><b>下一步</b><br><small>控制难度 + 扩充覆盖</small></div></div>
+</section>
+
+<section class="slide" data-title="课程要求">
+  <span class="section-no">02</span><div class="kicker">Course alignment</div><h2>题目要求与我们的覆盖</h2>
+  <div class="row">
+    <div class="col card">
+      <h3>课程 PPT 的必做骨架</h3>
+      <table class="compare" style="margin-top:10px"><tr><td>MuJoCo + robosuite / RoboDojo</td><td class="check">✓</td></tr><tr><td>Lift 基础任务</td><td class="check">✓ 已有旧结果</td></tr><tr><td>ACT 闭环执行</td><td class="check">✓</td></tr><tr><td>20 / 50 示范或执行长度对照</td><td class="check">✓ 基础线</td></tr><tr><td>固定阈值、保持时长、测试初态</td><td class="check">✓</td></tr></table>
+    </div>
+    <div class="col card accent">
+      <h3>进阶探索</h3>
+      <div class="grid2" style="margin-top:16px"><div class="chip">随机物体位置 <b class="check">✓</b></div><div class="chip">其他形状 <b class="check">✓</b></div><div class="chip">多个物体 <b class="check">✓ 干扰物</b></div><div class="chip">双臂接力 <b class="muted">待做</b></div></div>
+      <p class="muted" style="margin-top:18px">课程没有要求必须下载官方 Push‑T 数据集；仿真脚本专家生成示范是标准且可复现的做法。</p>
+    </div>
+  </div>
+  <div class="grid3">
+    <div class="card flat"><b>robosuite</b><p class="mini muted">环境、机器人、控制器与采集工具；无官方 Push‑T 数据。</p></div>
+    <div class="card flat"><b>ACT</b><p class="mini muted">算法实现；官方仿真示例同样使用脚本生成示范。</p></div>
+    <div class="card flat"><b>RoboDojo</b><p class="mini muted">官方 push_T / random / swap_T；Isaac Sim 5.1，当前偏 eval-only。</p></div>
+  </div>
+</section>
+
+<section class="slide" data-title="任务阶梯">
+  <span class="section-no">03</span><div class="kicker">Task ladder</div><h2>三个任务，一条递增难度链</h2>
+  <div class="grid3" style="flex:1">
+    <div class="video-card"><video controls muted loop playsinline preload="metadata" src="data:video/webm;base64,__VIDEO_BASELINE__"></video><div class="caption"><span>基础 Push‑T · 成功</span><b class="cyan">46.7%</b></div><p class="mini muted" style="padding:0 4px 7px">窄位置分布 · ±17°目标角 · 单一 T</p></div>
+    <div class="video-card"><video controls muted loop playsinline preload="metadata" src="data:video/webm;base64,__VIDEO_SHAPEMIX__"></video><div class="caption"><span>ShapeMix · I 形成功</span><b class="green">40.0%</b></div><p class="mini muted" style="padding:0 4px 7px">同一策略识别 T / L / I 几何</p></div>
+    <div class="video-card"><video controls muted loop playsinline preload="metadata" src="data:video/webm;base64,__VIDEO_RANDOM_SUCCESS__"></video><div class="caption"><span>随机化挑战 · 成功</span><b class="amber">6.7%</b></div><p class="mini muted" style="padding:0 4px 7px">全角度 · 大范围 · 8 个实体干扰物</p></div>
+  </div>
+  <p class="footer-note">点击视频播放；所有视频字节均已嵌入本 HTML，离线可用。</p>
+</section>
+
+<section class="slide" data-title="数据从哪里来">
+  <span class="section-no">04</span><div class="kicker">Data provenance</div><h2>数据不是下载的：是仿真现场生成的</h2>
+  <div class="flow"><div class="node"><div class="number cyan">①</div><b>随机重置</b><p class="mini muted">物体 / 目标 / 角度 / 干扰物</p></div><span class="arrow">→</span><div class="node"><div class="number">②</div><b>脚本专家</b><p class="mini muted">接近 → 下降 → 接触 → 推动</p></div><span class="arrow">→</span><div class="node"><div class="number">③</div><b>MuJoCo 物理</b><p class="mini muted">真实碰撞、摩擦与动力学</p></div><span class="arrow">→</span><div class="node"><div class="number green">④</div><b>质量门控</b><p class="mini muted">只保留持续成功轨迹</p></div></div>
+  <div class="row">
+    <div class="col card"><h3>每一帧记录</h3><div class="grid2" style="margin-top:12px"><div class="chip">2 × RGB，96×96</div><div class="chip">9-D 机器人状态</div><div class="chip">7-D 控制动作</div><div class="chip">MuJoCo simulator state</div></div><p class="muted" style="margin-top:15px">相机：固定第三视角 + Panda 腕部视角；频率 20 Hz。</p></div>
+    <div class="col card warn"><h3>必须讲清楚的边界</h3><p style="margin-top:12px">这是 <b>robosuite / MuJoCo 本地专家示范</b>，不是官方 RoboDojo 数据。</p><p class="muted" style="margin-top:10px">官方路线依赖约 200 GB Isaac Sim 镜像和 GB–TB 级数据；受服务器“大文件禁止下载”规则限制，计划迁移到租卡环境。</p></div>
+  </div>
+</section>
+
+<section class="slide" data-title="数据质量门控">
+  <span class="section-no">05</span><div class="kicker">Quality control</div><h2>不是每次尝试都进入训练集</h2>
+  <div class="row">
+    <div class="col">
+      <div class="funnel"><div>234 次随机专家尝试</div><div><span class="red">− 90</span>&nbsp;失败轨迹</div><div><span class="green">144</span>&nbsp;有效轨迹 = 120 train + 24 valid</div></div>
+      <div class="grid3" style="margin-top:18px"><div class="card flat"><div class="number">20</div><p class="mini muted">连续成功步数</p></div><div class="card flat"><div class="number">&gt; 0</div><p class="mini muted">真实接触步数</p></div><div class="card flat"><div class="number">&lt; .10</div><p class="mini muted">初始 IoU</p></div></div>
+    </div>
+    <div class="col">
+<pre><code><span class="cm"># collect_push_t_random.py</span>
+success = (
+    stable_steps &gt;= <span class="num">20</span>
+    <span class="kw">and</span> contact_steps &gt; <span class="num">0</span>
+    <span class="kw">and</span> initial_metrics[<span class="str">"iou"</span>] &lt; <span class="num">0.1</span>
+)
+
+<span class="kw">if not</span> success:
+    <span class="kw">continue</span>  <span class="cm"># 严格丢弃，不降低阈值</span></code></pre>
+      <div class="callout" style="margin-top:14px"><p class="mini"><b>重要发现：</b>训练只看成功轨迹，而测试覆盖全部随机初态。这造成“成功子分布”选择偏差，是随机版低成功率的重要原因。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="观测与动作">
+  <span class="section-no">06</span><div class="kicker">Problem formulation</div><h2>策略每一步看什么、输出什么？</h2>
+  <div class="schema" style="flex:1">
+    <div class="stack"><div class="label">Observation</div><div class="chip">固定相机 RGB · 3×96×96</div><div class="chip">腕部相机 RGB · 3×96×96</div><div class="chip">末端位置 · 3</div><div class="chip">末端四元数 · 4</div><div class="chip">夹爪关节 · 2</div></div>
+    <div class="brain"><strong>ACT</strong><p class="mini muted">Action Chunking<br>Transformer</p><div class="number cyan" style="margin-top:10px">20</div><p class="mini muted">未来动作 / chunk</p></div>
+    <div class="stack"><div class="label">Action</div><div class="chip">Δx, Δy, Δz · 3</div><div class="chip">Δroll, Δpitch, Δyaw · 3</div><div class="chip">gripper · 1</div><div class="chip" style="border-color:#ffba6677">闭环：执行 1 步后重新观察</div></div>
+  </div>
+  <div class="callout"><p>没有把物体真值位姿喂给策略。脚本专家能访问仿真真值，但 ACT 只能从 RGB 与机器人自身状态推断任务。</p></div>
+</section>
+
+<section class="slide" data-title="ACT 架构">
+  <span class="section-no">07</span><div class="kicker">Architecture</div><h2>ACT：把“下一步”改写成“未来一段”</h2>
+  <div class="arch" style="flex:1">
+    <div class="tower"><div class="label">Visual tokens</div><div class="block">Camera 1 → ResNet‑18</div><div class="block">Camera 2 → ResNet‑18</div><div class="block hot">ImageNet 初始化<br><small>空间特征 + 正弦位置编码</small></div></div>
+    <div class="tower"><div class="label">Condition</div><div class="block">9-D robot state</div><div class="block latent">CVAE latent z<br><small>训练时编码动作序列</small></div><div class="block">camera id / position</div></div>
+    <div class="tower"><div class="label">Action decoder</div><div class="block hot">Transformer<br>4 encoder + 4 decoder</div><div class="block">hidden 256 · 8 heads</div><div class="block">20 × 7 future actions</div></div>
+  </div>
+  <div class="grid4"><div class="card flat"><b>21.87M</b><p class="mini muted">参数量</p></div><div class="card flat"><b>L1 + 10·KL</b><p class="mini muted">训练损失</p></div><div class="card flat"><b>AdamW</b><p class="mini muted">优化器</p></div><div class="card flat"><b>BF16 + TF32</b><p class="mini muted">A100 训练</p></div></div>
+</section>
+
+<section class="slide" data-title="关键实现">
+  <span class="section-no">08</span><div class="kicker">Key implementation</div><h2>关键代码：随机化与动作分块</h2>
+  <div class="grid2" style="flex:1">
+<pre><code><span class="cm"># push_t_random_env.py</span>
+target_yaw = rng.uniform(-np.pi, np.pi)
+direction = rotation_2d(target_yaw) @ [<span class="num">1</span>, <span class="num">0</span>]
+distance = rng.uniform(<span class="num">0.105</span>, <span class="num">0.15</span>)
+initial_xy = rng.uniform(bounds_low, bounds_high)
+target_xy = initial_xy + distance * direction
+
+<span class="kw">for</span> item <span class="kw">in</span> clutter:  <span class="cm"># 8 个实体</span>
+    xy = rng.uniform([-<span class="num">.19</span>,-<span class="num">.19</span>], [<span class="num">.15</span>,<span class="num">.19</span>])
+    <span class="cm"># 避开专家的直线推送走廊</span></code></pre>
+<pre><code><span class="cm"># train_lift.py · chunk target</span>
+indices = torch.randint(num_frames, (batch,))
+future = indices[:, <span class="kw">None</span>] + torch.arange(<span class="num">20</span>)
+padding = future &gt; episode_end
+
+predicted = model(state, images, actions)
+l1 = |predicted - actions| * ~padding
+kl = KL(q(z|a,o) || N(<span class="num">0</span>,I))
+loss = l1 + <span class="num">10</span> * kl</code></pre>
+  </div>
+  <p class="muted">所有任务使用相同 ACT 主干；当前随机化线并没有换成更高级模型，而是扩大了任务分布。</p>
+</section>
+
+<section class="slide" data-title="训练方案">
+  <span class="section-no">09</span><div class="kicker">Training recipe</div><h2>从 HDF5 到 best.pt</h2>
+  <div class="flow"><div class="node"><b>加载全帧</b><p class="mini muted">拼接 episode</p></div><span class="arrow">→</span><div class="node"><b>统计归一化</b><p class="mini muted">state / action μ,σ</p></div><span class="arrow">→</span><div class="node"><b>随机时间点</b><p class="mini muted">取未来 20 步</p></div><span class="arrow">→</span><div class="node"><b>训练 + 验证</b><p class="mini muted">每 500 step</p></div><span class="arrow">→</span><div class="node"><b>保存最佳</b><p class="mini muted">validation loss</p></div></div>
+  <div class="grid4"><div class="card"><div class="label">Batch</div><div class="number">32</div></div><div class="card"><div class="label">ACT LR</div><div class="number">1e‑4</div></div><div class="card"><div class="label">Backbone LR</div><div class="number">1e‑5</div></div><div class="card"><div class="label">Chunk</div><div class="number">20</div></div></div>
+  <div class="grid3"><div class="card flat"><b>基础 Push‑T</b><p class="muted">50 demos · 15k steps · best checkpoint</p></div><div class="card flat"><b>ShapeMix</b><p class="muted">90 demos · 15k steps · best @ 10.5k</p></div><div class="card flat"><b>随机化</b><p class="muted">120 demos · 20k steps · best @ 18k</p></div></div>
+</section>
+
+<section class="slide" data-title="训练曲线">
+  <span class="section-no">10</span><div class="kicker">Optimization</div><h2>验证损失：收敛不等于闭环成功</h2>
+  <div class="row" style="flex:1">
+    <div class="col card"><svg class="chart" viewBox="0 0 720 320" aria-label="validation curves"><line class="axis" x1="55" y1="275" x2="690" y2="275"/><line class="axis" x1="55" y1="30" x2="55" y2="275"/><line class="grid" x1="55" y1="90" x2="690" y2="90"/><line class="grid" x1="55" y1="180" x2="690" y2="180"/><text x="14" y="94">0.15</text><text x="14" y="184">0.08</text><text x="18" y="278">0.00</text><text x="55" y="300">0.5k</text><text x="350" y="300">10k</text><text x="655" y="300">20k</text><polyline class="line1" points="70,79 150,189 215,210 295,183 385,191 475,201 550,196"/><polyline class="line2" points="70,103 150,139 215,131 295,169 385,185 475,176 550,84"/><polyline class="line3" points="70,35 150,159 215,138 295,97 385,141 475,107 550,181 660,217"/><circle cx="660" cy="217" r="6" fill="var(--amber)"/><text x="595" y="207" fill="var(--amber)">best .0476</text></svg><div class="legend"><span><i style="background:var(--cyan)"></i>基础</span><span><i style="background:var(--blue)"></i>ShapeMix</span><span><i style="background:var(--amber)"></i>随机化</span></div></div>
+    <div class="col stack"><div class="card accent"><div class="label">随机化最佳验证损失</div><div class="number cyan">0.0476</div><p class="muted">第 18,000 步，离线动作拟合很好</p></div><div class="card danger"><div class="label">但闭环持续成功</div><div class="number red">6.7%</div><p class="muted">小动作误差经接触动力学累积；loss 无法替代 rollout。</p></div><div class="callout"><p class="mini">核心教训：机器人模仿学习必须同时报告离线 loss 与闭环成功率。</p></div></div>
+  </div>
+</section>
+
+<section class="slide" data-title="评估协议">
+  <span class="section-no">11</span><div class="kicker">Evaluation protocol</div><h2>成功不是“碰巧经过目标”</h2>
+  <div class="grid4"><div class="card accent"><div class="number cyan">≥ .85</div><p class="muted">T 与目标 IoU</p></div><div class="card"><div class="number">20</div><p class="muted">连续控制步</p></div><div class="card"><div class="number">1 s</div><p class="muted">20 Hz 稳定保持</p></div><div class="card"><div class="number">30</div><p class="muted">未见测试初态</p></div></div>
+  <div class="row"><div class="col card"><h3>同时满足</h3><p style="margin-top:12px">IoU 达标 · 物体保持直立 · 物体仍在桌面 · 连续保持</p><p class="muted" style="margin-top:10px">每个 episode 保存 seed、初态 hash、模型 XML hash、逐步指标和视频。</p></div><div class="col card"><h3>两类成功率</h3><div class="grid2" style="margin-top:12px"><div><div class="number amber">10.0%</div><p class="mini muted">瞬时达到阈值</p></div><div><div class="number green">6.7%</div><p class="mini muted">正式持续成功</p></div></div></div></div>
+  <div class="callout"><p>episode 17 的 max IoU=0.861，但没保持 20 步，所以严格计为失败；这避免“擦线成功”夸大结果。</p></div>
+</section>
+
+<section class="slide" data-title="结果总览">
+  <span class="section-no">12</span><div class="kicker">Results</div><h2>结果对比：任务升级快于数据升级</h2>
+  <div class="row" style="flex:1">
+    <div class="col card"><div class="barrow"><b>基础 Push‑T</b><div class="bar"><i style="width:46.7%"></i></div><strong>46.7%</strong></div><div class="barrow"><b>ShapeMix</b><div class="bar amber"><i style="width:40%"></i></div><strong>40.0%</strong></div><div class="barrow"><b>随机化挑战</b><div class="bar red"><i style="width:6.7%"></i></div><strong>6.7%</strong></div><div class="rule"></div><table class="compare" style="margin-top:12px"><thead><tr><th>任务</th><th>数据</th><th>角度</th><th>干扰</th><th>均值最终 IoU</th></tr></thead><tbody><tr><td>基础</td><td>50</td><td>±17°</td><td>0</td><td>.819</td></tr><tr><td>ShapeMix</td><td>90</td><td>±17°</td><td>0</td><td>.774</td></tr><tr><td>随机化</td><td>120</td><td>360°</td><td>8</td><td>.346</td></tr></tbody></table></div>
+    <div class="col video-card"><video controls muted loop playsinline preload="metadata" src="data:video/webm;base64,__VIDEO_RANDOM_UNSTABLE__"></video><div class="caption"><span>瞬时达标但未稳定保持</span><b class="red">正式失败</b></div><p class="muted" style="padding:4px 6px">max IoU 0.861；最终 IoU 0.799。这个失败案例比单一成功视频更能说明闭环稳定性的难点。</p></div>
+  </div>
+</section>
+
+<section class="slide" data-title="为什么随机版掉点">
+  <span class="section-no">13</span><div class="kicker">Diagnosis</div><h2>为什么数据更多，结果反而更低？</h2>
+  <div class="grid2" style="flex:1">
+    <div class="card"><div class="label">01 · 不是更高级模型</div><h3 style="margin-top:8px">三个任务都是同一 ACT + ResNet‑18</h3><p class="muted">随机版从头训练，并未从基础权重微调。</p></div>
+    <div class="card"><div class="label">02 · 覆盖密度骤降</div><h3 style="margin-top:8px">数据 ×2.4，角度空间却扩大约 ×10.5</h3><p class="muted">再叠加更大的二维位置范围，120 条仍非常稀疏。</p></div>
+    <div class="card"><div class="label">03 · 成功子分布偏差</div><h3 style="margin-top:8px">234 次专家尝试，90 次失败被丢弃</h3><p class="muted">训练只见“专家容易成功”的状态，测试却覆盖全部状态。</p></div>
+    <div class="card"><div class="label">04 · 视觉与接触耦合</div><h3 style="margin-top:8px">96×96 下，8 个彩色实体增加识别与碰撞难度</h3><p class="muted">一次推偏后，闭环误差会通过摩擦与旋转持续放大。</p></div>
+  </div>
+  <p class="quote">这不是“更多数据失效”，而是<span class="amber">任务分布扩张得比数据覆盖更快</span>。</p>
+</section>
+
+<section class="slide" data-title="下一步计划">
+  <span class="section-no">14</span><div class="kicker">Next experiments</div><h2>下一步：把难度拆开，而不是一次拉满</h2>
+  <div class="timeline"><div class="stage now"><b>A · 主结果强化</b><br><small>随机位置 + 360°，先去掉 clutter</small></div><div class="stage"><b>B · 迁移学习</b><br><small>从 46.7% 基础权重微调</small></div><div class="stage"><b>C · 数据覆盖</b><br><small>分层采样角度 / 位置；保留失败恢复</small></div><div class="stage"><b>D · Fancy 扩展</b><br><small>逐步加入 2 / 4 / 8 clutter</small></div><div class="stage"><b>E · 官方路线</b><br><small>租卡运行 RoboDojo / Isaac Sim</small></div></div>
+  <div class="grid3" style="margin-top:12px"><div class="card accent"><div class="label">近期目标</div><div class="number cyan">≥50%</div><p class="muted">简单随机版持续成功率</p></div><div class="card"><div class="label">公平对照</div><div class="number">1×</div><p class="muted">每次只改变一个因素</p></div><div class="card warn"><div class="label">官方复现</div><div class="number amber">租卡</div><p class="muted">200 GB 镜像 + 官方资产 / 数据</p></div></div>
+  <div class="callout"><p><b>建议明天讨论并确认：</b>主汇报是否以基础 Push‑T 46.7% + ShapeMix 40% 为完整结果，随机版作为有价值的困难案例与下一阶段方向。</p></div>
+</section>
+
+<section class="slide" data-title="复现与讨论">
+  <span class="section-no">15</span><div class="kicker">Reproducibility</div><h2>所有结论都有可追溯产物</h2>
+  <div class="row">
+    <div class="col card"><h3>关键文件</h3><p class="mini muted" style="margin-top:12px">data/push_t/images_50.hdf5<br>data/shape_mix/images_90.hdf5<br>data/push_t_random/images_120.hdf5<br><br>outputs/act-*/best.pt<br>outputs/act-*/eval*/results.json<br>outputs/act-*/eval*/episode-*.mp4</p></div>
+    <div class="col card"><h3>固定性</h3><p style="margin-top:12px">固定 seed · 记录环境 metadata · 保存 XML 与 simulator state · 检查点包含归一化统计 · 测试初态 hash 可核验。</p></div>
+    <div class="col card accent"><h3>一句话带走</h3><p class="quote" style="font-size:clamp(20px,2vw,32px);margin-top:12px">我们已经把“能跑”推进到“能比较、能解释、能复现”。</p></div>
+  </div>
+  <h1 style="margin-top:auto;font-size:clamp(48px,7vw,110px)">讨论时间<span class="cyan">.</span></h1>
+  <p class="muted">← / → 翻页 · Space 下一页 · F 全屏 · Home / End 跳转</p>
+</section>
+
+</main>
+<div class="progress" id="progress"></div>
+<nav class="nav"><button id="prev" aria-label="上一页">←</button><span class="counter" id="counter">01 / 16</span><button id="next" aria-label="下一页">→</button><span class="nav-title" id="navTitle">封面</span><span class="hint">方向键翻页 · F 全屏 · P 打印/PDF</span></nav>
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.slide')), index=0;
+  var counter=document.getElementById('counter'), title=document.getElementById('navTitle'), progress=document.getElementById('progress');
+  function show(n){n=Math.max(0,Math.min(slides.length-1,n));slides.forEach(function(s,i){s.classList.toggle('active',i===n);s.classList.toggle('exit',i<n);if(i!==n)s.querySelectorAll('video').forEach(function(v){v.pause()})});index=n;counter.textContent=String(n+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');title.textContent=slides[n].dataset.title;progress.style.width=((n+1)/slides.length*100)+'%';location.hash='slide-'+(n+1)}
+  document.getElementById('prev').onclick=function(){show(index-1)};document.getElementById('next').onclick=function(){show(index+1)};
+  document.addEventListener('keydown',function(e){if(['ArrowRight','ArrowDown',' ','PageDown'].indexOf(e.key)>=0){e.preventDefault();show(index+1)}else if(['ArrowLeft','ArrowUp','PageUp'].indexOf(e.key)>=0){e.preventDefault();show(index-1)}else if(e.key==='Home')show(0);else if(e.key==='End')show(slides.length-1);else if(e.key.toLowerCase()==='f'){document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()}else if(e.key.toLowerCase()==='p'){window.print()}});
+  var requested=parseInt((location.hash.match(/slide-(\d+)/)||[])[1],10);if(requested)show(requested-1);else show(0);
+})();
+</script>
+</body>
+</html>

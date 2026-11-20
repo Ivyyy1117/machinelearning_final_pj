@@ -1,0 +1,101 @@
+{
+  "task": "PandaPushT",
+  "gpu_physical_index": 2,
+  "torch_memory_cap_GiB": 8,
+  "other_jobs": "never stop or modify",
+  "source_act": "742c753c0d4a5d87076c8f69e5628c79a8cc5488",
+  "source_robosuite": "824ac14cefcfb7ec125fe5eb2e0bad7364466154",
+  "environment": "project venv Python3.12, reuse read-only torch2.10/cu128; not bitwise reference reproduction",
+  "data": {
+    "train": [
+      {
+        "seed_start": 100,
+        "count": 50,
+        "action_noise": 0
+      },
+      {
+        "seed_start": 1100,
+        "count": 100,
+        "action_noise": 0
+      },
+      {
+        "seed_start": 2100,
+        "count": 75,
+        "action_noise": 0.08
+      },
+      {
+        "seed_start": 3100,
+        "count": 75,
+        "action_noise": 0.08
+      }
+    ],
+    "valid_seed_start": 10000,
+    "valid_count": 20,
+    "quality": "original IoU>=0.85 held20, actual contact, initial IoU<0.1",
+    "image_size": 160
+  },
+  "experiments": [
+    {
+      "name": "fixed_decoder_50",
+      "steps": 5000,
+      "train_demos": 50,
+      "kl_weight": 10,
+      "selection": "validation_loss",
+      "image_size": 96
+    },
+    {
+      "name": "improved_300",
+      "steps": 15000,
+      "train_demos": 300,
+      "kl_weight": 1,
+      "warmup": 500,
+      "cosine": true,
+      "augment": true,
+      "selection": "inference_l1",
+      "image_size": 160
+    }
+  ],
+  "validation_rollout": {
+    "seed": 20000,
+    "episodes": 10,
+    "execute_candidates": [
+      1,
+      5
+    ],
+    "hold_steps": 20,
+    "horizon": 400
+  },
+  "final_test": {
+    "seed": 30000,
+    "episodes": 30,
+    "hold_steps": 20,
+    "horizon": 400,
+    "matched_execute": 5
+  },
+  "checkpoint_retention": [
+    "best",
+    "last"
+  ],
+  "logging": "offline SwanLab + jsonl; no uploads",
+  "notes": "Baseline uses area-downsampled 96px training images from 160px renders; evaluation renders at checkpoint resolution. This is an improvement study, not a bitwise reproduction. Expanded recipe changes multiple factors; cannot attribute gains to any one factor.",
+  "additional_native_control": {
+    "name": "fixed_decoder_50_native96",
+    "data": "data/push_t/native_50.hdf5",
+    "train_demos": 50,
+    "valid_demos": 20,
+    "steps": 5000,
+    "kl_weight": 10,
+    "best_metric": "inference_l1",
+    "reason": "Pilot resized 160px renders to 96px during training but directly rendered 96px at rollout, which may shift antialiasing. Add a control using native96 images at both training and rollout. Declared before accessing final test results.",
+    "validation_seed": 20000,
+    "validation_episodes": 10,
+    "execute_candidates": [
+      1,
+      5
+    ],
+    "test_seed": 30000,
+    "test_episodes": 30,
+    "hold_steps": 20,
+    "horizon": 400
+  }
+}

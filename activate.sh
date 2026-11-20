@@ -1,0 +1,11 @@
+export ROBOTICS_ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+export ROBOTICS_RUNTIME="/mnt/data1/spatialclaw-zmy/runtime_ziyang_20261108/envs/spatial-runtime"
+export PATH="$ROBOTICS_RUNTIME/bin:$PATH"
+export PIP_CACHE_DIR="$ROBOTICS_ROOT/cache/pip"
+export XDG_CACHE_HOME="$ROBOTICS_ROOT/cache"
+export TORCH_HOME="$ROBOTICS_ROOT/cache/torch"
+export HF_HOME="$ROBOTICS_ROOT/cache/huggingface"
+export TMPDIR="$ROBOTICS_ROOT/tmp"
+export MUJOCO_GL=egl
+export PYOPENGL_PLATFORM=egl
+export PYTHONPATH="$ROBOTICS_ROOT/packages:$ROBOTICS_ROOT/third_party/robosuite:$ROBOTICS_ROOT/third_party/act:$ROBOTICS_ROOT/third_party/act/detr${PYTHONPATH:+:$PYTHONPATH}"

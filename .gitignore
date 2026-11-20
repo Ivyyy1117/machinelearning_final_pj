@@ -1,0 +1,41 @@
+# Local tooling and Python environments
+/.codex-local/
+/.mihomo/
+/.tools/
+/.vscode/
+/.cache/
+/.tmp/
+/.venv/
+/cache/
+/envs/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+
+# Local upstream checkouts, datasets, and experiment artifacts
+/third_party/
+/data/
+/outputs/
+/logs/
+/PJ7_WEEKLY_PROGRESS.html
+/MANIFEST_SHA256.txt
+/MANIFEST_IMPROVED_SHA256.txt
+
+# Model weights, datasets, and archives
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.bin
+*.h5
+*.hdf5
+*.pkl
+*.pickle
+*.npz
+*.npy
+*.zip
+*.tar
+*.tar.gz

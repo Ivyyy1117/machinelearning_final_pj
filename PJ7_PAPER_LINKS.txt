@@ -1,0 +1,12 @@
+ACT — Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware — https://arxiv.org/abs/2304.13705
+robomimic — What Matters in Learning from Offline Human Demonstrations for Robot Manipulation — https://arxiv.org/abs/2108.03298
+robosuite — A Modular Simulation Framework and Benchmark for Robot Learning — https://arxiv.org/abs/2009.12293
+Diffusion Policy — Visuomotor Policy Learning via Action Diffusion — https://arxiv.org/abs/2303.04137
+RoboDojo — A Unified Sim-and-Real Benchmark for Comprehensive Evaluation of Generalist Robot Manipulation Policies — https://arxiv.org/abs/2607.04434
+DAgger — A Reduction of Imitation Learning and Structured Prediction to No-Regret Online Learning — https://arxiv.org/abs/1011.0686
+LIBERO — Benchmarking Knowledge Transfer for Lifelong Robot Learning — https://arxiv.org/abs/2306.03310
+G2Sphere — Bridging Equivariant GNNs and Spherical CNNs for Structured Physical Domains（NeurIPS 官方论文，未找到 arXiv 版本）— https://proceedings.neurips.cc/paper_files/paper/2025/hash/f1580e21910404817c42b51498e43d62-Abstract-Conference.html
+Push Anything — Single- and Multi-Object Pushing From First Sight with Contact-Implicit MPC — https://arxiv.org/abs/2510.19974
+BC-Z — Zero-Shot Task Generalization with Robotic Imitation Learning — https://arxiv.org/abs/2202.02005
+CLIPort — What and Where Pathways for Robotic Manipulation — https://arxiv.org/abs/2109.12098
+VIMA — General Robot Manipulation with Multimodal Prompts — https://arxiv.org/abs/2210.03094
