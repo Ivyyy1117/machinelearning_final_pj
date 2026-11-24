@@ -1,0 +1,28 @@
+{
+  "description": "Moderately relaxed policy for large fixed yaw offsets. Refinement remains conservative.",
+  "geometry": {"center_of_mass": [-0.0176, 0.0]},
+  "heights": {"safe": 0.95, "approach": 0.9, "contact": 0.824},
+  "orientation": {"tolerance_degrees": 2.0, "abort_degrees": 5.0},
+  "stage": {
+    "rotation_priority": true,
+    "rotation_threshold_degrees": 5.0,
+    "initial_translate_distance": 0.085,
+    "far_translate_distance": 0.04,
+    "refine_distance": 0.008
+  },
+  "translate": {
+    "lateral_offsets": [0.0, 0.008, -0.008],
+    "refine": {"gain": 0.2, "minimum": 0.001, "maximum": 0.004},
+    "near": {"gain": 0.45, "minimum": 0.002, "maximum": 0.016},
+    "far": {"gain": 0.38, "minimum": 0.002, "maximum": 0.032}
+  },
+  "rotate": {
+    "contact_x": [0.055, 0.043, 0.03],
+    "center_error_reference": 0.015,
+    "base_center_factor_min": 0.15,
+    "large_yaw_threshold_degrees": 15.0,
+    "large_yaw_center_factor_min": 0.45,
+    "normal": {"gain": 0.03, "minimum": 0.0012, "maximum": 0.012},
+    "refine": {"gain": 0.018, "minimum": 0.0007, "maximum": 0.004}
+  }
+}

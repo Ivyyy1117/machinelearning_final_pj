@@ -34,10 +34,16 @@ def set_relative_yaw(environment, offset):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--episodes", type=int, default=2)
+    parser.add_argument("--episodes", type=int, default=15)
     parser.add_argument("--seed", type=int, default=30000)
     parser.add_argument("--horizon", type=int, default=3000)
     parser.add_argument("--angle", type=float, default=np.pi/3)
+    parser.add_argument(
+        "--expert-config",
+        type=Path,
+        default=Path("configs/angle60_relaxed.json"),
+        help="Policy configuration, relative to this script when not absolute.",
+    )
     parser.add_argument("--output-dir", type=Path)
     parser.add_argument("--save-video", action="store_true")
     parser.add_argument("--video-size", type=int, default=480)
@@ -47,6 +53,11 @@ def main():
         parser.error("episodes and horizon must be positive")
 
     root = Path(__file__).resolve().parent
+    expert_config = args.expert_config
+    if not expert_config.is_absolute():
+        expert_config = root / expert_config
+    if not expert_config.is_file():
+        parser.error(f"expert configuration does not exist: {expert_config}")
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     output = args.output_dir or root / "results" /"angle60"/ f"run-{stamp}"
     output.mkdir(parents=True, exist_ok=False)
@@ -75,7 +86,7 @@ def main():
                 offset = offset_sign * args.angle
                 set_relative_yaw(environment, offset)
                 observation = synchronized_observation(environment)
-                expert = AlternatingPushTExpert(environment)
+                expert = AlternatingPushTExpert(environment, config_path=expert_config)
                 initial_metrics = environment.task_metrics()
                 initial_state_hash = hashlib.sha256(
                     environment.sim.get_state().flatten().tobytes()
@@ -201,8 +212,12 @@ def main():
                 episodes.append(result)
                 print(json.dumps(result), flush=True)
                 write_summary(summary_path, {
-                    "arguments": vars(args) | {"output_dir": str(output)},
+                    "arguments": vars(args) | {
+                        "expert_config": str(args.expert_config),
+                        "output_dir": str(output),
+                    },
                     "environment": metadata,
+                    "expert_config": str(expert_config),
                     "expert": "alternating translation and stem-side rotation, measured after every stroke",
                     "success_definition": "IoU >= 0.85, upright, on table for 20 consecutive control steps",
                     "episodes": episodes,

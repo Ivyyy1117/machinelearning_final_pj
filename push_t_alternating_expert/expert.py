@@ -1,3 +1,6 @@
+import json
+from pathlib import Path
+
 import numpy as np
 from scipy.spatial.transform import Rotation
 
@@ -7,13 +10,6 @@ from push_t_env import OUTLINE, rotation_2d
 class AlternatingPushTExpert:
     """Short, measured translation and stem-side rotation pushes."""
     
-    center_of_mass = np.array([-0.0176, 0.0])
-    safe_height = 0.95
-    approach_height = 0.90
-    contact_height = 0.824
-    orientation_tolerance = np.deg2rad(2.0)
-    orientation_abort_threshold = np.deg2rad(5.0)
-
     @staticmethod
     def _rotation_distance(desired, current):
         """Return the full SO(3) angle, including the 180-degree case."""
@@ -21,7 +17,21 @@ class AlternatingPushTExpert:
         cosine = np.clip((np.trace(relative) - 1.0) / 2.0, -1.0, 1.0)
         return float(np.arccos(cosine))
 
-    def __init__(self, environment):
+    def __init__(self, environment, config_path=None):
+        config_file = Path(config_path) if config_path else (
+            Path(__file__).with_name("configs") / "angle60_relaxed.json"
+        )
+        self.config_path = config_file.resolve()
+        self.config = json.loads(self.config_path.read_text())
+        geometry = self.config["geometry"]
+        heights = self.config["heights"]
+        orientation = self.config["orientation"]
+        self.center_of_mass = np.asarray(geometry["center_of_mass"], dtype=float)
+        self.safe_height = float(heights["safe"])
+        self.approach_height = float(heights["approach"])
+        self.contact_height = float(heights["contact"])
+        self.orientation_tolerance = np.deg2rad(orientation["tolerance_degrees"])
+        self.orientation_abort_threshold = np.deg2rad(orientation["abort_degrees"])
         self.environment = environment
         self.phase = "plan" #plan/align/approach/descend/seek_contact/push/release
         self.stage = None #rotate/translate
@@ -64,21 +74,27 @@ class AlternatingPushTExpert:
         return position, matrix, target, angle_error
 
     def _select_stage(self, position, angle_error):
+        stage = self.config["stage"]
         distance = np.linalg.norm(self._pose()[2] - position)
-        rotation_pending = abs(angle_error) > np.deg2rad(4.0)
+        rotation_pending = abs(angle_error) > np.deg2rad(stage["rotation_threshold_degrees"])
         if not self.rotation_started:
-            if distance > 0.018:
+            if distance > stage["initial_translate_distance"]:
                 return "translate"
             self.rotation_started = True
-        if distance > 0.04:
+        if stage.get("rotation_priority", False) and rotation_pending:
+            return "rotate"
+        if distance > stage["far_translate_distance"]:
             return "translate"
         if rotation_pending:
             return "rotate"
-        if distance > 0.008:
+        if distance > stage["refine_distance"]:
             return "translate"
         return None
 
     def _plan(self, position, matrix, target, angle_error):
+        stage_config = self.config["stage"]
+        translate_config = self.config["translate"]
+        rotate_config = self.config["rotate"]
         self.stage = self._select_stage(position, angle_error)
         self.refining = self.stage is None
         if self.refining:
@@ -100,7 +116,7 @@ class AlternatingPushTExpert:
         stage_changed = self.stage != self.candidate_stage
         if stage_changed:
             self.candidate_stage = self.stage
-            if self.stage == "translate" and np.linalg.norm(target - position) < 0.04:
+            if self.stage == "translate" and np.linalg.norm(target - position) < stage_config["far_translate_distance"]:
                 self.candidate_index = 2
             else:
                 self.candidate_index = self.preferred_candidate[self.stage]
@@ -121,7 +137,7 @@ class AlternatingPushTExpert:
             direction = displacement / max(distance, 1e-9)
             direction_local = matrix.T @ direction
             lateral_local = matrix.T @ np.array([-direction[1], direction[0]])
-            lateral_offset = (0.0, 0.008, -0.008)[self.candidate_index]
+            lateral_offset = translate_config["lateral_offsets"][self.candidate_index]
             center_lateral = float(np.dot(self.center_of_mass, lateral_local)) + lateral_offset
             candidates = []
             for index, start in enumerate(OUTLINE):
@@ -137,17 +153,18 @@ class AlternatingPushTExpert:
             self.contact = position + matrix @ support
             self.push_direction = direction
             if self.refining:
-                stroke = float(np.clip(distance * 0.20, 0.0010, 0.0040))
-            elif distance < 0.04:
-                stroke = float(np.clip(distance * 0.35, 0.0020, 0.0120))
+                spec = translate_config["refine"]
+            elif distance < stage_config["far_translate_distance"]:
+                spec = translate_config["near"]
             else:
-                stroke = float(np.clip(distance * 0.5, 0.0020, 0.050))
+                spec = translate_config["far"]
+            stroke = float(np.clip(distance * spec["gain"], spec["minimum"], spec["maximum"]))
             stroke *= self.stroke_scale
         else:
             side = -1.0 if angle_error > 0 else 1.0
             # The stem tip gives the largest moment arm and was the only
             # consistently effective rotation contact in the measured runs.
-            contact_x = (0.055, 0.043, 0.030)[self.candidate_index]
+            contact_x = rotate_config["contact_x"][self.candidate_index]
             local_contact = np.array([contact_x, side * 0.0175])
             radius = local_contact - self.center_of_mass
             local_direction = np.array([-radius[1], radius[0]])
@@ -157,12 +174,19 @@ class AlternatingPushTExpert:
             self.contact = position + matrix @ local_contact
             self.push_direction = matrix @ local_direction
             center_error = np.linalg.norm(target - position)
-            center_factor = float(np.clip(center_error / 0.015, 0.15, 1.0))
-            stroke = float(np.clip(abs(angle_error) * 0.024, 0.0012, 0.009))
-            stroke *= center_factor * self.stroke_scale
             if self.refining:
-                stroke = float(np.clip(abs(angle_error) * 0.018, 0.0007, 0.0040))
-                stroke *= center_factor * self.stroke_scale
+                spec = rotate_config["refine"]
+                factor_min = rotate_config["base_center_factor_min"]
+            else:
+                spec = rotate_config["normal"]
+                factor_min = rotate_config["base_center_factor_min"]
+                if abs(angle_error) >= np.deg2rad(rotate_config["large_yaw_threshold_degrees"]):
+                    factor_min = rotate_config["large_yaw_center_factor_min"]
+            center_factor = float(np.clip(
+                center_error / rotate_config["center_error_reference"], factor_min, 1.0
+            ))
+            stroke = float(np.clip(abs(angle_error) * spec["gain"], spec["minimum"], spec["maximum"]))
+            stroke *= center_factor * self.stroke_scale
 
         self.stroke_length = stroke
         self.push_end = self.contact + stroke * self.push_direction
