@@ -18,6 +18,7 @@ def main():
     parser.add_argument("--seed", default=95000, type=int)
     parser.add_argument("--pose", choices=["vision", "xy", "truth"], default="vision")
     parser.add_argument("--lift", action="store_true")
+    parser.add_argument("--full-horizon", action="store_true", help="Continue the lift controller after success through step 300.")
     args = parser.parse_args()
     allowed = Path(os.environ["EXPERIMENT_ROOT"])
     output = args.output.resolve()
@@ -104,7 +105,7 @@ def main():
             streak = streak+1 if ok else 0
             z = float(scene.data.site_xpos[scene.site,2])
             trace[-1].update(eef_z=z,streak=streak,lifting=lift_xy is not None,success=bool(streak>=10 and z>=.895))
-            if args.lift and (trace[-1]['success'] or not trace[-1]['valid']):
+            if args.lift and not args.full_horizon and (trace[-1]['success'] or not trace[-1]['valid']):
                 break
             if args.lift and ok and lift_xy is None:
                 lift_xy = scene.tip()[:2].copy()
